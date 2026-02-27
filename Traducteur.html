@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Corporate Apocalypse</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#111,#2a2a50);
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    width:600px;
+    margin:80px auto;
+    background:#1c1c35;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+textarea{
+    width:100%;
+    height:80px;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-bottom:10px;
+    font-size:16px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-right:5px;
+}
+
+#translateBtn{ background:#00c896; }
+#overdriveBtn{ background:#ff4d4d; }
+
+.result{
+    margin-top:20px;
+    font-style:italic;
+    color:#ffd369;
+    min-height:60px;
+}
+
+/* Animations absurdes */
+
+.floating{
+    position:absolute;
+    font-weight:bold;
+    pointer-events:none;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{ transform:translateY(0); opacity:1;}
+    to{ transform:translateY(-300px); opacity:0;}
+}
+
+.kpiPop{
+    position:absolute;
+    font-size:40px;
+    font-weight:bold;
+    animation:pop 1.5s ease-out forwards;
+}
+
+@keyframes pop{
+    0%{ transform:scale(0); opacity:0;}
+    50%{ transform:scale(1.3); opacity:1;}
+    100%{ transform:scale(1); opacity:0;}
+}
+
+.spin{
+    animation:spinScreen 0.5s;
+}
+
+@keyframes spinScreen{
+    0%{ transform:rotate(0deg);}
+    50%{ transform:rotate(3deg);}
+    100%{ transform:rotate(0deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💼 Traducteur Corporate Apocalypse</h2>
+
+    <textarea id="inputText" placeholder="Écris une phrase honnête..."></textarea>
+    <button id="translateBtn">TRADUIRE</button>
+    <button id="overdriveBtn">🚨 OVERDRIVE</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+
+const intros=[
+"After deep strategic alignment,",
+"Dans une dynamique scalable,",
+"Gemäß unserer Vision 2030,",
+"In a disruptive growth mindset,",
+"Conformément à notre roadmap,"
+];
+
+const endings=[
+"we must activate synergy immediately.",
+"une task force sera déployée.",
+"this changes the paradigm completely.",
+"cela ouvre un nouveau champ d’opportunités.",
+"das maximiert unsere performance."
+];
+
+const buzzwords=["KPI","SYNERGY","BLOCKCHAIN","ALIGNMENT","SCALABILITY","DISRUPTION"];
+const colors=["#ff4d4d","#00ffcc","#ffd369","#ff00ff","#00ffff","#ffffff"];
+
+function random(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function translateCorporate(input){
+
+    let words=input.split(" ");
+    let shuffled=words.sort(()=>0.5-Math.random());
+    let extract=shuffled.slice(0,2).join(" ");
+
+    return random(intros)+" "+extract+" "+random(endings);
+}
+
+document.getElementById("translateBtn").addEventListener("click",function(){
+
+    const input=document.getElementById("inputText").value.trim();
+    const resultDiv=document.getElementById("result");
+
+    if(input===""){
+        resultDiv.innerHTML="Merci de fournir un input à forte valeur ajoutée.";
+        return;
+    }
+
+    resultDiv.innerHTML="⏳ Analyse stratégique...";
+    
+    setTimeout(()=>{
+        resultDiv.innerHTML="👉 "+translateCorporate(input);
+        chaos();
+    },600);
+});
+
+function chaos(){
+
+    // Mots qui flottent
+    for(let i=0;i<8;i++){
+        const span=document.createElement("span");
+        span.className="floating";
+        span.innerText=random(buzzwords);
+        span.style.left=Math.random()*100+"vw";
+        span.style.top=Math.random()*80+"vh";
+        span.style.color=random(colors);
+        span.style.fontSize=(Math.random()*30+20)+"px";
+        document.body.appendChild(span);
+        setTimeout(()=>span.remove(),4000);
+    }
+
+    // KPI géant
+    const kpi=document.createElement("div");
+    kpi.className="kpiPop";
+    kpi.innerText="+ "+(Math.floor(Math.random()*5000)+1000)+" KPI";
+    kpi.style.left=Math.random()*70+"vw";
+    kpi.style.top=Math.random()*70+"vh";
+    kpi.style.color=random(colors);
+    document.body.appendChild(kpi);
+    setTimeout(()=>kpi.remove(),1500);
+
+    // Légère rotation écran
+    document.body.classList.add("spin");
+    setTimeout(()=>document.body.classList.remove("spin"),500);
+}
+
+document.getElementById("overdriveBtn").addEventListener("click",function(){
+
+    document.getElementById("result").innerHTML=
+    "🚨 ALIGNEMENT TRANSVERSAL CRITIQUE 🚨";
+
+    for(let i=0;i<4;i++){
+        setTimeout(()=>chaos(),i*300);
+    }
+
+    // Fond qui change couleur brièvement
+    document.body.style.background="linear-gradient(135deg,#ff0000,#000000)";
+    setTimeout(()=>{
+        document.body.style.background="linear-gradient(135deg,#111,#2a2a50)";
+    },500);
+});
+
+</script>
+
+</body>
+</html>
